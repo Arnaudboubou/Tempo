@@ -1,0 +1,307 @@
+<main class="app-shell">
+  <header class="topbar">
+    <a class="brand"
+       href="/"
+       aria-label="Tempo, accueil">
+      <span class="brand-mark"
+            aria-hidden="true">
+        <svg viewBox="0 0 32 32"
+             fill="none">
+          <path d="M16 3.5 27 9.75v12.5L16 28.5 5 22.25V9.75L16 3.5Z" />
+          <path d="M18.5 8.5 12 17h5l-3.5 6.5 7-9h-5l3-6Z" />
+        </svg>
+      </span>
+      <span>Tempo<span class="brand-period">.</span></span>
+    </a>
+
+  </header>
+
+  <div class="workout-layout">
+    <section class="settings-card surface"
+             aria-labelledby="settings-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 <span class="eyebrow-divider">/</span> CONFIGURATION</p>
+          <h2 id="settings-title">Votre séance</h2>
+        </div>
+        <span class="heading-icon"
+              aria-hidden="true">
+          <svg viewBox="0 0 24 24"
+               fill="none">
+            <path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="settings-fields">
+        <label class="setting-field">
+          <span class="field-label">Temps de travail</span>
+          <span class="number-control">
+            <input aria-label="Temps de travail en secondes"
+                   type="number"
+                   min="1"
+                   max="3600"
+                   step="1"
+                   [value]="workDurationSeconds()"
+                   [disabled]="isSessionActive()"
+                   (change)="setWorkDuration($event)" />
+            <span>sec</span>
+          </span>
+        </label>
+
+        <label class="setting-field">
+          <span class="field-label">Temps de repos</span>
+          <span class="number-control">
+            <input aria-label="Temps de repos en secondes"
+                   type="number"
+                   min="1"
+                   max="3600"
+                   step="1"
+                   [value]="restDurationSeconds()"
+                   [disabled]="isSessionActive()"
+                   (change)="setRestDuration($event)" />
+            <span>sec</span>
+          </span>
+        </label>
+
+        <label class="setting-field cycles-field">
+          <span class="field-label">Nombre de cycles</span>
+          <span class="number-control">
+            <input aria-label="Nombre total de cycles"
+                   type="number"
+                   min="1"
+                   max="99"
+                   step="1"
+                   [value]="totalCycles()"
+                   [disabled]="isSessionActive()"
+                   (change)="setTotalCycles($event)" />
+            <span>tours</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="presets">
+        <span class="field-label">Démarrage rapide</span>
+        <div class="preset-options">
+          <button type="button"
+                  class="preset-button"
+                  [disabled]="isSessionActive()"
+                  (click)="applyPreset(30, 15)">
+            Classique <span>30 / 15</span>
+          </button>
+          <button type="button"
+                  class="preset-button"
+                  [disabled]="isSessionActive()"
+                  (click)="applyPreset(40, 20)">
+            Intense <span>40 / 20</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <div>
+          <span class="field-label">Signal sonore</span>
+        </div>
+        <div class="sound-actions">
+          <button class="test-sound-button"
+                  type="button"
+                  [disabled]="!soundEnabled()"
+                  (click)="testSound()">
+            Tester le son
+          </button>
+          <label class="switch-control">
+            <input type="checkbox"
+                   aria-label="Activer le signal sonore"
+                   [checked]="soundEnabled()"
+                   (change)="setSoundEnabled($event)" />
+            <span class="switch-track"
+                  aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="timer-card surface"
+             [class.rest-phase]="phase() === 'rest'"
+             [class.done-phase]="status() === 'completed'"
+             aria-labelledby="timer-title">
+      <div class="timer-topline">
+        <p class="eyebrow">02 <span class="eyebrow-divider">/</span> EN COURS</p>
+        <span class="session-status"
+              [class.is-running]="status() === 'running'">
+          <span class="status-dot"
+                aria-hidden="true"></span>
+          @switch (status()) {
+          @case ('ready') {
+          PRÊT
+          }
+          @case ('running') {
+          EN COURS
+          }
+          @case ('paused') {
+          EN PAUSE
+          }
+          @case ('completed') {
+          TERMINÉ
+          }
+          }
+        </span>
+      </div>
+
+      <div class="timer-summary">
+        <div class="phase-heading"
+             aria-live="polite">
+          <span class="phase-marker"
+                aria-hidden="true"></span>
+          <h2 id="timer-title"
+              class="phase-name">
+            @if (status() === 'completed') {
+            Séance terminée
+            } @else if (phase() === 'rest' && status() !== 'ready') {
+            Temps de repos
+            } @else {
+            Temps de travail
+            }
+          </h2>
+        </div>
+        <div class="remaining-total">
+          <span>RESTE AU TOTAL</span>
+          <strong>{{ formatTime(remainingTotalSeconds()) }}</strong>
+        </div>
+      </div>
+
+      <div class="timer-dial"
+           role="timer"
+           [attr.aria-label]="formatTime(remainingSeconds()) + ' restantes'">
+        <svg class="dial-ring"
+             viewBox="0 0 200 200"
+             aria-hidden="true">
+          <circle class="dial-track"
+                  cx="100"
+                  cy="100"
+                  r="88" />
+          <circle class="dial-progress"
+                  cx="100"
+                  cy="100"
+                  r="88"
+                  [style.stroke-dashoffset]="552.92 * (1 - phaseProgress())" />
+        </svg>
+        <div class="dial-content">
+          <strong class="timer-digits">{{ formatTime(remainingSeconds()) }}</strong>
+          <span class="dial-phase">
+            @if (status() === 'completed') {
+            Belle séance.
+            } @else if (phase() === 'rest' && status() !== 'ready') {
+            REPOS
+            } @else {
+            EXERCICE
+            }
+          </span>
+        </div>
+      </div>
+
+      <div class="cycle-summary">
+        <div class="cycle-stat">
+          <span class="cycle-icon"
+                aria-hidden="true">
+            <svg viewBox="0 0 24 24"
+                 fill="none">
+              <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4m-4 5a8 8 0 0 0 14.9 3M20 20v-4h-4" />
+            </svg>
+          </span>
+          <div>
+            <span class="stat-label">TOUR EN COURS</span>
+            <strong>{{ currentCycle() }}<span class="stat-separator">/</span>{{ totalCycles() }}</strong>
+          </div>
+        </div>
+        <div class="cycle-stat">
+          <span class="cycle-icon"
+                aria-hidden="true">
+            <svg viewBox="0 0 24 24"
+                 fill="none">
+              <path d="m5 12 4 4L19 6" />
+              <circle cx="12"
+                      cy="12"
+                      r="9" />
+            </svg>
+          </span>
+          <div>
+            <span class="stat-label">CYCLES TERMINÉS</span>
+            <strong>{{ completedCycles() }}<span class="stat-separator">/</span>{{ totalCycles() }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-progress">
+        <div class="progress-labels">
+          <span>PROGRESSION DE LA SÉANCE</span>
+          <span>{{ completedCycles() }} / {{ totalCycles() }}</span>
+        </div>
+        <div class="progress-track"
+             role="progressbar"
+             [attr.aria-valuenow]="completedCycles()"
+             [attr.aria-valuemin]="0"
+             [attr.aria-valuemax]="totalCycles()"
+             aria-label="Cycles terminés">
+          <span class="progress-fill"
+                [style.width.%]="(completedCycles() / totalCycles()) * 100"></span>
+        </div>
+      </div>
+
+      <div class="timer-actions">
+        @if (status() === 'running') {
+        <button class="primary-action"
+                type="button"
+                (click)="pauseSession()">
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
+            <path d="M9 5H6v14h3V5Zm9 0h-3v14h3V5Z" />
+          </svg>
+          Mettre en pause
+        </button>
+        } @else if (status() === 'paused') {
+        <button class="primary-action"
+                type="button"
+                (click)="startSession()">
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
+            <path d="m8 5 11 7-11 7V5Z" />
+          </svg>
+          Reprendre
+        </button>
+        } @else if (status() === 'completed') {
+        <button class="primary-action"
+                type="button"
+                (click)="resetSession()">
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4m-4 5a8 8 0 0 0 14.9 3M20 20v-4h-4" />
+          </svg>
+          Nouvelle séance
+        </button>
+        } @else {
+        <button class="primary-action"
+                type="button"
+                (click)="startSession()">
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
+            <path d="m8 5 11 7-11 7V5Z" />
+          </svg>
+          Lancer la séance
+        </button>
+        }
+        @if (status() !== 'ready' && status() !== 'completed') {
+        <button class="reset-action"
+                type="button"
+                (click)="resetSession()">Réinitialiser</button>
+        }
+      </div>
+
+      @if (audioError()) {
+      <p class="audio-error"
+         role="status">{{ audioError() }}</p>
+      }
+    </section>
+  </div>
+
+</main>

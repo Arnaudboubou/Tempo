@@ -1,0 +1,804 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 64px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar,
+.brand,
+.section-heading,
+.timer-topline,
+.timer-summary,
+.phase-heading,
+.cycle-stat,
+.settings-footer,
+.timer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  min-height: 40px;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(143, 226, 180, 0.24);
+  border-radius: 11px;
+  background: rgba(143, 226, 180, 0.08);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.brand-period {
+  color: var(--accent);
+}
+
+.eyebrow,
+.session-status,
+.field-label,
+.stat-label,
+.dial-phase,
+.progress-labels {
+  font-size: 10px;
+  font-weight: 680;
+  letter-spacing: 1.35px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(143, 226, 180, 0.4);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-faint);
+}
+
+.eyebrow > span:first-child {
+  color: var(--accent);
+}
+
+.eyebrow-divider {
+  padding: 0 5px;
+  color: #424a49;
+}
+
+.workout-layout {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(270px, 0.82fr) minmax(430px, 1.35fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.surface {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(28, 34, 33, 0.98), rgba(22, 27, 27, 0.98));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+}
+
+.settings-card {
+  padding: 27px 24px 23px;
+}
+
+.section-heading {
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  margin: 9px 0 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 580;
+  letter-spacing: -0.6px;
+}
+
+.heading-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--text-muted);
+}
+
+.heading-icon svg,
+.cycle-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.settings-fields {
+  display: grid;
+  gap: 21px;
+}
+
+.setting-field {
+  display: grid;
+  gap: 9px;
+}
+
+.field-label {
+  color: var(--text-muted);
+  letter-spacing: 0.45px;
+  text-transform: none;
+}
+
+.number-control {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(12, 16, 16, 0.44);
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.number-control:focus-within {
+  border-color: rgba(143, 226, 180, 0.56);
+  background: rgba(12, 16, 16, 0.72);
+}
+
+.number-control input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text-primary);
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-control input:disabled {
+  opacity: 0.7;
+}
+
+.number-control input::-webkit-inner-spin-button,
+.number-control input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.number-control input[type='number'] {
+  appearance: textfield;
+}
+
+.number-control > span {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.presets {
+  margin-top: 25px;
+}
+
+.preset-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.preset-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.018);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background 150ms ease;
+}
+
+.preset-button span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-button:hover:not(:disabled) {
+  border-color: rgba(143, 226, 180, 0.4);
+  color: var(--text-primary);
+  background: rgba(143, 226, 180, 0.05);
+}
+
+.preset-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.settings-footer {
+  gap: 16px;
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+
+.sound-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.test-sound-button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.018);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.test-sound-button:hover:not(:disabled) {
+  border-color: rgba(143, 226, 180, 0.4);
+  color: var(--accent);
+}
+
+.test-sound-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.switch-control {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.switch-control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: relative;
+  width: 39px;
+  height: 23px;
+  border: 1px solid #39413e;
+  border-radius: 20px;
+  background: #232927;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.switch-track::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #828b86;
+  content: '';
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
+}
+
+.switch-control input:checked + .switch-track {
+  border-color: rgba(143, 226, 180, 0.58);
+  background: rgba(143, 226, 180, 0.18);
+}
+
+.switch-control input:checked + .switch-track::after {
+  transform: translateX(16px);
+  background: var(--accent);
+}
+
+.switch-control input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.test-sound-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.timer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px 30px 24px;
+  overflow: hidden;
+  transition: border-color 250ms ease;
+}
+
+.timer-card::before {
+  position: absolute;
+  top: -135px;
+  left: 50%;
+  width: 380px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(143, 226, 180, 0.075), transparent 68%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: background 250ms ease;
+}
+
+.timer-card.rest-phase::before {
+  background: radial-gradient(ellipse, rgba(114, 173, 235, 0.1), transparent 68%);
+}
+
+.timer-card.done-phase::before {
+  background: radial-gradient(ellipse, rgba(143, 226, 180, 0.14), transparent 68%);
+}
+
+.timer-topline,
+.timer-summary,
+.timer-dial,
+.cycle-summary,
+.session-progress,
+.timer-actions,
+.audio-error {
+  position: relative;
+  z-index: 1;
+}
+
+.timer-topline {
+  min-height: 20px;
+}
+
+.session-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-faint);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.session-status .status-dot {
+  width: 6px;
+  height: 6px;
+  background: #68716d;
+  box-shadow: none;
+}
+
+.session-status.is-running .status-dot {
+  animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+.timer-summary {
+  align-items: flex-start;
+  min-height: 44px;
+  margin-top: 26px;
+}
+
+.phase-heading {
+  justify-content: flex-start;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+.phase-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  transition: background 250ms ease;
+}
+
+.rest-phase .phase-marker {
+  background: var(--rest-accent);
+}
+
+.phase-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+
+.remaining-total {
+  display: grid;
+  gap: 5px;
+  text-align: right;
+}
+
+.remaining-total span {
+  color: var(--text-faint);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.remaining-total strong {
+  color: var(--accent);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+}
+
+.timer-dial {
+  display: grid;
+  width: min(300px, 78vw);
+  aspect-ratio: 1;
+  align-self: center;
+  margin: 2px auto 0;
+  place-items: center;
+}
+
+.dial-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.dial-ring circle {
+  fill: none;
+  stroke-width: 3.2;
+}
+
+.dial-track {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+
+.dial-progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;
+  transition:
+    stroke-dashoffset 220ms linear,
+    stroke 250ms ease;
+}
+
+.rest-phase .dial-progress {
+  stroke: var(--rest-accent);
+}
+
+.dial-content {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.dial-phase {
+  color: var(--text-faint);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.timer-digits {
+  color: var(--text-primary);
+  font-size: clamp(64px, 8vw, 86px);
+  font-weight: 570;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.dial-phase {
+  color: var(--accent);
+  transition: color 250ms ease;
+}
+
+.rest-phase .dial-phase {
+  color: var(--rest-accent);
+}
+
+.cycle-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.cycle-stat {
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(10, 14, 14, 0.24);
+}
+
+.cycle-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--accent);
+  background: rgba(143, 226, 180, 0.08);
+}
+
+.cycle-stat > div {
+  display: grid;
+  gap: 4px;
+}
+
+.stat-label {
+  color: var(--text-faint);
+  font-size: 8px;
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+}
+
+.cycle-stat strong {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.stat-separator {
+  padding: 0 4px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.session-progress {
+  margin-top: 21px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-faint);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.progress-track {
+  height: 5px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 250ms ease;
+}
+
+.timer-actions {
+  justify-content: center;
+  gap: 12px;
+  margin-top: 21px;
+}
+
+.primary-action,
+.reset-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.primary-action {
+  gap: 9px;
+  min-width: 183px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  color: #132019;
+  background: var(--accent);
+}
+
+.primary-action:hover {
+  background: #a4edc1;
+  transform: translateY(-1px);
+}
+
+.primary-action svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.reset-action {
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.reset-action:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.primary-action:focus-visible,
+.reset-action:focus-visible,
+.preset-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.audio-error {
+  margin: 12px 0 0;
+  color: #f0ad9f;
+  font-size: 11px;
+  text-align: center;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(143, 226, 180, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(143, 226, 180, 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(560px, calc(100% - 36px));
+    padding-top: 21px;
+  }
+
+  .workout-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .settings-card {
+    padding: 23px 21px 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .settings-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+  }
+
+  .cycles-field {
+    grid-column: 1 / -1;
+  }
+
+  .timer-card {
+    padding: 23px 21px 21px;
+  }
+
+  .timer-dial {
+    width: min(300px, 78vw);
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    width: calc(100% - 28px);
+    padding-top: 16px;
+  }
+
+  .settings-card,
+  .timer-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .cycle-summary {
+    gap: 8px;
+  }
+
+  .cycle-stat {
+    gap: 7px;
+    padding: 9px 8px;
+  }
+
+  .cycle-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .stat-label {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .timer-actions {
+    gap: 8px;
+  }
+
+  .primary-action {
+    min-width: 0;
+    flex: 1;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
